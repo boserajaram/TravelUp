@@ -1,0 +1,33 @@
+﻿
+@model IEnumerable<ItemManagementSystem.Service.Dto.ItemDto>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Category</td>
+                <td>@item.Amount</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                    @using (Html.BeginForm("Delete", "Item", new { id = item.Id }, FormMethod.Post, new { @style = "display:inline;" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-link p-0 m-0 align-baseline">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

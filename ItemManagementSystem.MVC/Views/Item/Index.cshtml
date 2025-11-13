@@ -1,0 +1,70 @@
+﻿@model IEnumerable<ItemManagementSystem.Service.Dto.ItemDto>
+
+@{
+    ViewBag.Title = "Items List";
+}
+
+<h2>Items</h2>
+
+<form id="itemForm">
+    @Html.AntiForgeryToken()
+
+    <label for="itemName">Name:</label>
+    <input type="text" id="itemName" name="Name" />
+
+    <label for="itemDescription">Description:</label>
+    <input type="text" id="itemDescription" name="Description" />
+
+    <label for="itemCategory">Category:</label>
+    <input type="text" id="itemCategory" name="Category" />
+
+    <label for="itemAmount">Amount:</label>
+    <input type="number" id="itemAmount" name="Amount" />
+
+    <button type="submit">Add Item</button>
+</form>
+
+<h2>Items List</h2>
+
+<p>
+    @Html.ActionLink("Add New Item", "Create")
+</p>
+
+<div id="itemListContainer">
+    @Html.Partial("_ItemList", Model)
+</div>
+
+@*<table id="itemList" class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Category</td>
+                <td>@item.Amount</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                    @using (Html.BeginForm("Delete", "Item", new { id = item.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-link">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>*@
+
+@section Scripts {
+    <script src="~/Scripts/item/item.js"></script>
+}

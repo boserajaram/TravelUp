@@ -1,0 +1,86 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.sln.ide
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# Resharper
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+packages/
+# Uncomment if using NuGet Package Restore
+# !packages/**/*.nupkg
+# .nuget/NuGet.Config
+
+# Entity Framework Migrations
+Migrations/
+
+# Publish outputs
+*.Publish.xml
+*.pubxml
+*.pubxml.user
+
+# Web related
+node_modules/
+bower_components/
+*.log
+*.vspscc
+*.vssscc
+
+# IIS Express
+.IISExpress/
+
+# SQL Server
+*.mdf
+*.ldf
+*.ndf
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# User-specific files
+*.dbmdl
+*.suo
+*.user
+*.userprefs
+*.csproj.user
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Backup & temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+~$*
+
+# Others
+TestResults/
+*.TestResults.xml
+*.log
+*.vsix
